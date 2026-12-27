@@ -5,13 +5,148 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bild Zimmer — custom map posters</title>
   <meta name="description" content="Bild Zimmer turns places into wall art. Design a custom map poster of any place or route.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <style>
+    @font-face {
+      font-family: "Sesimi";
+      src: url("fonts/sesimi.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Google Sans";
+      src: url("fonts/google-sans.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Google Sans";
+      src: url("fonts/google-sans-medium.woff2") format("woff2");
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Google Sans";
+      src: url("fonts/google-sans-semibold.woff2") format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      color: #172d35;
+      font-family: "Google Sans", "Segoe UI", sans-serif;
+      background: #f4f1ea url("assets/hero-full.jpg") center / cover no-repeat;
+    }
+
+    .page {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 28px clamp(24px, 5vw, 72px) 36px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #003b3b;
+      font-weight: 600;
+      font-size: 18px;
+    }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      width: min(560px, 46vw);
+    }
+    h1 {
+      margin: 0 0 18px;
+      font-family: "Sesimi", Georgia, serif;
+      font-weight: 500;
+      color: #003b3b;
+      font-size: clamp(52px, 6.6vw, 92px);
+      line-height: 0.94;
+      letter-spacing: -0.03em;
+    }
+    h1 em { font-style: italic; font-weight: 450; }
+    p {
+      margin: 0 0 28px;
+      max-width: 32ch;
+      color: #3e5352;
+      font-size: clamp(16px, 1.4vw, 19px);
+      line-height: 1.5;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      background: #003b3b;
+      color: #f7f6f1;
+      border-radius: 10px;
+      padding: 14px 20px;
+      font-weight: 500;
+      font-size: 16px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 800px) {
+      body {
+        background-color: #faf8f2;
+        background-image: none;
+      }
+      .page {
+        padding: 22px 22px 0;
+        background: #faf8f2;
+      }
+      main {
+        width: 100%;
+        align-items: flex-start;
+        flex: 0 0 auto;
+        padding: 28px 0 22px;
+      }
+      h1 { font-size: 48px; }
+      p { margin-bottom: 20px; }
+      .photo {
+        margin: 0 -22px;
+        flex: 1;
+        min-height: 280px;
+        background: url("assets/hero-full.jpg") 72% center / cover no-repeat;
+      }
+    }
+    .photo { display: none; }
+    @media (max-width: 800px) {
+      .photo { display: block; }
+    }
+  </style>
 </head>
 <body>
-  <main>
-    <h1>Bild Zimmer</h1>
-    <p>Bild Zimmer turns places into wall art. Start with a city, a legendary racing circuit, a football ground or a Grand Slam court, or plot your own route, such as a first date, a marathon course or a honeymoon trip.</p>
-    <p>Adjust the colours, change the labels and preview your map before you order. The custom map editor is free to use with no sign-in.</p>
-    <p><a href="https://www.bildzimmer.com/custom-map-editor">Design a custom map poster of any place or route</a></p>
-  </main>
+  <div class="page">
+    <header>
+      <a class="brand" href="https://www.bildzimmer.com/">
+        <img src="assets/logo.svg" alt="">
+        Bild Zimmer
+      </a>
+    </header>
+    <main>
+      <div>
+        <h1>Every place <em>has a poster.</em></h1>
+        <p>Bild Zimmer turns places into wall art. Design a custom map poster of any place or route.</p>
+        <a class="btn" href="https://www.bildzimmer.com/custom-map-editor">Design a custom map poster</a>
+      </div>
+    </main>
+    <div class="photo" role="img" aria-label="Framed Bild Zimmer map posters on a wall beside a chair and plants"></div>
+  </div>
 </body>
 </html>
